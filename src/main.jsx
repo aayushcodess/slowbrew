@@ -36,7 +36,13 @@ function App(){
   addEventListener('pointermove',move)
   return()=>{ctx.revert();gsap.ticker.remove(tick);lenis?.destroy();removeEventListener('pointermove',move)}},[load])
  const pick=i=>{S.flavor=i;setF(i)}
- const join=e=>{e.preventDefault();setMsg(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)?'That address looks good. This demo has no server, so it was not saved.':'Enter an email like name@example.com.')}
+ const join=async e=>{e.preventDefault()
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return setMsg('Enter an email like name@example.com.')
+  setMsg('Subscribing…')
+  try{const r=await fetch('https://formspree.io/f/YOUR_ID',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({email})})
+   if(!r.ok)throw 0
+   setMsg('You’re on the list.');setEmail('')
+  }catch{setMsg('That didn’t go through. Please try again.')}}
  const stages=[['Pick','Coffee cherries are carefully selected.'],['Roast','Beans are roasted to develop their flavour.'],['Steep','Coffee slowly brews in cold water.'],['Seal','The finished brew is filtered and packaged.']]
  return <>
  <AnimatePresence>{load<1&&<motion.div className="loader" exit={{y:'-100%'}} transition={{duration:.8,ease:[.7,0,.2,1]}}><b>SLOWBREW</b><p>Good things take time.</p><div className="cup"><div style={{height:load*100+'%'}}/></div><span>{Math.round(load*100)}%</span></motion.div>}</AnimatePresence>
