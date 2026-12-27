@@ -39,7 +39,7 @@ function App(){
  const join=async e=>{e.preventDefault()
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return setMsg('Enter an email like name@example.com.')
   setMsg('Subscribing…')
-  try{const r=await fetch('https://formspree.io/f/YOUR_ID',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({email})})
+  try{const r=await fetch('https://formspree.io/f/mwlbazlz',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({email})})
    if(!r.ok)throw 0
    setMsg('You’re on the list.');setEmail('')
   }catch{setMsg('That didn’t go through. Please try again.')}}
